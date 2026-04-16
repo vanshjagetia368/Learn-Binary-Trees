@@ -29,7 +29,8 @@ public class binarytrees1 {
         System.out.println();
         postOrder(a);
         System.out.println();
-
+        invertTree(a);
+        display(a);
     }
     public static void display(Node root){
         if(root==null){
@@ -106,6 +107,16 @@ public class binarytrees1 {
         postOrder(root.right);
         System.out.print(root.data+" ");
     }
+    //To invert a binary tree
+    public static Node invertTree(Node root) {
+        if(root==null) return null;
+        Node temp=root.left;
+        root.left=root.right;
+        root.right=temp;
+        invertTree(root.left);
+        invertTree(root.right);
+        return root;
+    }
 
 }
 class Node{
@@ -117,4 +128,4 @@ class Node{
             this.left=null;
             this.right=null;
         }
-    }
+}
