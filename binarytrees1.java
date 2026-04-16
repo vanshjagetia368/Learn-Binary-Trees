@@ -21,8 +21,15 @@ public class binarytrees1 {
        System.out.println(product(a));
        System.out.println(max(a));
          System.out.println(min(a));
-    System.out.println(height(a));
+        System.out.println(height(a));
         System.out.println(levels(a));
+        preOrder(a);
+        System.out.println();
+        inOrder(a);
+        System.out.println();
+        postOrder(a);
+        System.out.println();
+
     }
     public static void display(Node root){
         if(root==null){
@@ -78,6 +85,28 @@ public class binarytrees1 {
         return Math.max(left,right)+1;
     }
     //DFS TRAVERSALS IN A BINARY TREE
+    //1 is Pre-Order Traversal(Node,Left,Right)
+    public static void preOrder(Node root){
+        if(root==null) return;
+        System.out.print(root.data+" ");
+        preOrder(root.left);
+        preOrder(root.right);
+    }
+    //2 is In-Order Traversal(Left,Node,Right)
+    public static void inOrder(Node root){
+        if(root==null) return;
+        inOrder(root.left);
+        System.out.print(root.data+" ");
+        inOrder(root.right);
+    }
+    //3 is Post-Order Traversal(Left,Right,Node)
+    public static void postOrder(Node root){
+        if(root==null) return;
+        postOrder(root.left);
+        postOrder(root.right);
+        System.out.print(root.data+" ");
+    }
+
 }
 class Node{
         int data;
